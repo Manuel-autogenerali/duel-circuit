@@ -30,6 +30,8 @@ const version=digest.digest('hex').slice(0,16);
 const worker=contents.get('sw.js').toString('utf8').replace(/const cacheVersion = '[^']+';/,`const cacheVersion = '${version}';`);
 contents.set('sw.js',Buffer.from(worker));
 contents.set('.nojekyll',Buffer.alloc(0));
+// Página aparte (mazos .ydk a DuelingBook). Va fuera del digest: no cambia la versión del juego.
+contents.set('mazos/index.html',await readFile(join(source,'mazos/index.html')));
 
 async function filesAt(root,prefix=''){
  const found=[];
